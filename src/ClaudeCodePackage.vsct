@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h"/>
+  <Extern href="vsshlids.h"/>
+
+  <Commands package="guidClaudeCodePackage">
+
+    <!-- Groups -->
+    <Groups>
+      <!-- Main menu group -->
+      <Group guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS"/>
+      </Group>
+
+      <!-- Editor context menu group -->
+      <Group guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeEditorGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN"/>
+      </Group>
+
+      <!-- Solution explorer context menu group -->
+      <Group guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeSolutionGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ITEMNODE"/>
+      </Group>
+    </Groups>
+
+    <!-- Buttons -->
+    <Buttons>
+      <!-- Open Chat Window -->
+      <Button guid="guidClaudeCodePackageCmdSet" id="OpenChatCommandId" priority="0x0100" type="Button">
+        <Parent guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeMenuGroup" />
+        <Icon guid="guidClaudeCodeImages" id="claudeIcon" />
+        <Strings>
+          <ButtonText>Open Claude Code Chat</ButtonText>
+          <LocCanonicalName>.ClaudeCode.OpenChat</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Ask About Selection (Editor Context) -->
+      <Button guid="guidClaudeCodePackageCmdSet" id="AskAboutSelectionCommandId" priority="0x0100" type="Button">
+        <Parent guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeEditorGroup" />
+        <Icon guid="guidClaudeCodeImages" id="claudeIcon" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Ask Claude About Selection</ButtonText>
+          <LocCanonicalName>.ClaudeCode.AskAboutSelection</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Explain Code -->
+      <Button guid="guidClaudeCodePackageCmdSet" id="ExplainCodeCommandId" priority="0x0110" type="Button">
+        <Parent guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeEditorGroup" />
+        <Icon guid="guidClaudeCodeImages" id="claudeIcon" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Explain This Code</ButtonText>
+          <LocCanonicalName>.ClaudeCode.ExplainCode</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Fix Error -->
+      <Button guid="guidClaudeCodePackageCmdSet" id="FixErrorCommandId" priority="0x0120" type="Button">
+        <Parent guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeEditorGroup" />
+        <Icon guid="guidClaudeCodeImages" id="claudeIcon" />
+        <Strings>
+          <ButtonText>Fix Error with Claude</ButtonText>
+          <LocCanonicalName>.ClaudeCode.FixError</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Generate Tests -->
+      <Button guid="guidClaudeCodePackageCmdSet" id="GenerateTestCommandId" priority="0x0130" type="Button">
+        <Parent guid="guidClaudeCodePackageCmdSet" id="ClaudeCodeEditorGroup" />
+        <Icon guid="guidClaudeCodeImages" id="claudeIcon" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Generate Tests</ButtonText>
+          <LocCanonicalName>.ClaudeCode.GenerateTest</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+
+    <!-- Bitmaps -->
+    <Bitmaps>
+      <Bitmap guid="guidClaudeCodeImages" href="assets\icon.png" usedList="claudeIcon"/>
+    </Bitmaps>
+  </Commands>
+
+  <!-- Key Bindings -->
+  <KeyBindings>
+    <KeyBinding guid="guidClaudeCodePackageCmdSet" id="OpenChatCommandId" editor="guidVSStd97" key1="K" mod1="Control" key2="C" mod2="Control"/>
+    <KeyBinding guid="guidClaudeCodePackageCmdSet" id="AskAboutSelectionCommandId" editor="guidVSStd97" key1="K" mod1="Control" key2="A" mod2="Control"/>
+  </KeyBindings>
+
+  <Symbols>
+    <GuidSymbol name="guidClaudeCodePackage" value="{a1b2c3d4-e5f6-7890-abcd-ef1234567890}" />
+
+    <GuidSymbol name="guidClaudeCodePackageCmdSet" value="{c3d4e5f6-a7b8-9012-cdef-345678901234}">
+      <IDSymbol name="ClaudeCodeMenuGroup" value="0x1020" />
+      <IDSymbol name="ClaudeCodeEditorGroup" value="0x1021" />
+      <IDSymbol name="ClaudeCodeSolutionGroup" value="0x1022" />
+      <IDSymbol name="OpenChatCommandId" value="0x0100" />
+      <IDSymbol name="AskAboutSelectionCommandId" value="0x0101" />
+      <IDSymbol name="ExplainCodeCommandId" value="0x0102" />
+      <IDSymbol name="FixErrorCommandId" value="0x0103" />
+      <IDSymbol name="GenerateTestCommandId" value="0x0104" />
+    </GuidSymbol>
+
+    <GuidSymbol name="guidClaudeCodeImages" value="{d4e5f6a7-b8c9-0123-def0-456789012345}">
+      <IDSymbol name="claudeIcon" value="1" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ClaudeCodeVisualStudio.ToolWindows">
+
+    <!-- Converters -->
+    <local:RoleToStringConverter x:Key="RoleToStringConverter"/>
+    <local:MessageBackgroundConverter x:Key="MessageBackgroundConverter"/>
+    <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+
+</ResourceDictionary>
